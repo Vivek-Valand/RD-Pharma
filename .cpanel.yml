@@ -1,0 +1,9 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH="$HOME/public_html/rdp.shreepatisystems.com"
+    - /bin/echo "Deploy path: $DEPLOYPATH"
+    - /bin/mkdir -p "$DEPLOYPATH"
+    - npm ci
+    - npm run build
+    - /bin/cp -R dist/. "$DEPLOYPATH/"
