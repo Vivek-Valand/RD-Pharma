@@ -1,0 +1,65 @@
+/* Media Queries & Responsive Overrides */
+@media (min-width: 1024px) {
+    .auth-sidebar {
+        display: block;
+    }
+
+    .md-hidden {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .hide-text-mobile {
+        display: none;
+    }
+
+    .table-header {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    .search-box {
+        flex: 1;
+        max-width: none;
+    }
+
+    .table-header .btn-secondary {
+        padding: 0.5rem;
+        flex-shrink: 0;
+    }
+
+    .page-content {
+        padding: 1rem;
+    }
+
+    .top-navbar {
+        padding: 0 1rem;
+    }
+
+    .table-wrapper {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .form-grid,
+    .form-grid.cols-3 {
+        grid-template-columns: 1fr;
+    }
+}

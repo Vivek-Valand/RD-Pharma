@@ -1,0 +1,41 @@
+/* Glassmorphism & Misc Global Utilities */
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.w-full {
+    width: 100% !important;
+}
+
+.md-hidden {
+    display: block;
+}
+
+.hide-text-mobile {
+    /* Used to dynamically hide text on mobile devices (defined in media queries) */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

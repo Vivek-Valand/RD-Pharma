@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Modularized Component Imports */
+@import './styles/utilities.css';
+@import './styles/components.css';
+@import './styles/forms.css';
+@import './styles/layout.css';
+@import './styles/auth.css';
+@import './styles/dashboard.css';
+@import './styles/responsive.css';
+
+:root {
+  --primary: #00d2ff;
+  --primary-dark: #3a7bd5;
+  --secondary: #111827;
+  --bg-main: #f3f4f6;
+  --bg-card: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --hover-bg: #f9fafb;
+  --danger: #ef4444;
+  --success: #10b981;
+
+  --font-main: 'Inter', sans-serif;
+
+  --sidebar-width: 280px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-main);
+}
