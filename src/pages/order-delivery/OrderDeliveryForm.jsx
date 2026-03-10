@@ -15,7 +15,7 @@ function OrderDeliveryForm() {
         <div className="page-content">
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
                 <button
-                    className="btn-secondary"
+                    className="btn-secondary hide-on-mobile"
                     onClick={() => navigate('/admin/order-delivery')}
                     style={{ padding: '0.5rem', display: 'flex' }}
                 >
@@ -27,7 +27,7 @@ function OrderDeliveryForm() {
                 </div>
             </div>
 
-            <div className="card glass" style={{ maxWidth: '800px', margin: '0 auto' }}>
+            <div className="card" style={{ maxWidth: '800px', margin: '0 auto' }}>
                 <form onSubmit={handleSave}>
                     <div className="form-grid">
                         <div className="form-group">
@@ -54,7 +54,7 @@ function OrderDeliveryForm() {
                         </div>
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border)' }}>
                         <button type="button" className="btn-secondary" onClick={() => navigate('/admin/order-delivery')}>Cancel</button>
                         <button type="submit" className="btn-primary" style={{ width: 'auto' }}>Assign Delivery</button>
                     </div>

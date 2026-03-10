@@ -34,28 +34,30 @@ function CustomerList() {
             </div>
 
             <div className="table-wrapper">
-                <div className="table-header" style={{ flexWrap: 'wrap', gap: '1rem' }}>
-                    <div className="search-box glass">
-                        <Search size={18} color="var(--text-muted)" />
-                        <input
-                            type="text"
-                            placeholder="Search customers..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            style={{ width: '100%' }}
-                        />
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.5rem', borderBottom: '1px solid #eaeaea', flexWrap: 'wrap', gap: '1rem' }}>
+                    <div style={{ display: 'flex', gap: '1rem', flex: 1, width: '100%', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #eaeaea', padding: '0.4rem 0.75rem', borderRadius: '6px', fontSize: '0.9rem', width: '250px' }}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '0.5rem' }}><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" placeholder="Search customers..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} style={{ border: 'none', outline: 'none', width: '100%', color: '#333' }} />
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #eaeaea', padding: '0 0.5rem', borderRadius: '6px', fontSize: '0.9rem', color: '#666', backgroundColor: '#fff', cursor: 'pointer' }}>
+                            <select style={{ border: 'none', outline: 'none', background: 'transparent', padding: '0.5rem', color: '#555', cursor: 'pointer', appearance: 'none', paddingRight: '2rem' }}>
+                                <option>Status: All</option>
+                                <option>Active</option>
+                                <option>Inactive</option>
+                            </select>
+                            <div style={{ marginLeft: '-1.5rem', pointerEvents: 'none' }}>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                        </div>
                     </div>
-
-                    <button className="btn-secondary" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <ArrowUpDown size={18} />
-                        <span className="hide-text-mobile">Sort</span>
-                    </button>
                 </div>
 
                 <div style={{ overflowX: 'auto', width: '100%' }}>
                     <table className="table">
                         <thead>
                             <tr>
+                                <th style={{ width: '40px' }}><input type="checkbox" style={{ accentColor: '#333' }} /></th>
                                 <th>ID</th>
                                 <th>Name</th>
                                 <th>Email</th>
@@ -68,6 +70,7 @@ function CustomerList() {
                             {filteredCustomers.length > 0 ? (
                                 filteredCustomers.map((customer, idx) => (
                                     <tr key={idx}>
+                                        <td><input type="checkbox" style={{ accentColor: '#333' }} /></td>
                                         <td style={{ fontWeight: '500' }}>{customer.id}</td>
                                         <td>{customer.name}</td>
                                         <td>{customer.email}</td>
@@ -92,6 +95,26 @@ function CustomerList() {
                             )}
                         </tbody>
                     </table>
+                </div>
+
+                {/* Pagination */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.5rem', fontSize: '0.85rem', color: '#666' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        Rows per page
+                        <select style={{ border: '1px solid #eaeaea', borderRadius: '4px', padding: '0.2rem', outline: 'none' }}>
+                            <option>10</option>
+                            <option>20</option>
+                        </select>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                        <span>Page 1 of 3</span>
+                        <div style={{ display: 'flex', gap: '0.25rem' }}>
+                            <button style={{ border: '1px solid #eaeaea', background: '#fff', borderRadius: '4px', padding: '0.2rem 0.4rem', cursor: 'pointer' }}>&laquo;</button>
+                            <button style={{ border: '1px solid #eaeaea', background: '#fff', borderRadius: '4px', padding: '0.2rem 0.4rem', cursor: 'pointer' }}>&lsaquo;</button>
+                            <button style={{ border: '1px solid #eaeaea', background: '#fff', borderRadius: '4px', padding: '0.2rem 0.4rem', cursor: 'pointer' }}>&rsaquo;</button>
+                            <button style={{ border: '1px solid #eaeaea', background: '#fff', borderRadius: '4px', padding: '0.2rem 0.4rem', cursor: 'pointer' }}>&raquo;</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
