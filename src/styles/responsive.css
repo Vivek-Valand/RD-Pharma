@@ -3,53 +3,156 @@
     .auth-sidebar {
         display: block;
     }
+}
 
-    .md-hidden {
-        display: none !important;
+/* Dashboard Grid Classes (Centralized Responsive Logic) */
+.dashboard-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.dashboard-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Mid-Range Tablet Refinements */
+.grid-2-mobile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 1200px) {
+    .dashboard-main-grid {
+        grid-template-columns: 1fr 1fr;
     }
 }
 
 @media (max-width: 1024px) {
+    .dashboard-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .sidebar {
-        transform: translateX(-100%);
+        transform: translateX(-100%) !important;
     }
 
     .sidebar.open {
-        transform: translateX(0);
+        transform: translateX(0) !important;
     }
 
     .main-content {
-        margin-left: 0;
+        margin-left: 0 !important;
     }
 }
 
-@media (max-width: 768px) {
-    .hide-text-mobile {
-        display: none;
+/* Common Sense Mobile Optimizations - All Phones */
+@media (max-width: 767px) {
+    html {
+        font-size: 14px;
     }
 
-    .table-header {
-        flex-direction: row;
-        flex-wrap: nowrap;
-        align-items: center;
+    h2 {
+        font-size: 1.25rem !important;
     }
 
-    .search-box {
-        flex: 1;
-        max-width: none;
-    }
-
-    .table-header .btn-secondary {
-        padding: 0.5rem;
-        flex-shrink: 0;
+    h3 {
+        font-size: 1.1rem !important;
     }
 
     .page-content {
-        padding: 1rem;
+        padding: 0.75rem !important;
     }
 
-    .top-navbar {
-        padding: 0 1rem;
+    .dashboard-metrics-grid,
+    .dashboard-main-grid,
+    .form-grid,
+    .form-grid.cols-3,
+    .dashboard-charts-grid,
+    .grid-2-mobile {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .dashboard-main-grid>div {
+        margin-bottom: 0.5rem;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger,
+    .btn-success,
+    .btn {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.85rem !important;
+        height: auto !important;
+        min-height: 40px !important;
+        width: 100% !important;
+        margin-bottom: 0.5rem;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .form-control {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.9rem !important;
+        height: 40px !important;
+    }
+
+    .form-group label {
+        font-size: 0.8rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .auth-card {
+        padding: 1.5rem !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        width: 100vw !important;
+        max-width: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .auth-title {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.5rem !important;
+        text-align: center;
+    }
+
+    .auth-subtitle {
+        font-size: 1.1rem !important;
+        margin-bottom: 1.5rem !important;
+        text-align: center;
+    }
+
+    .auth-logo {
+        font-size: 1.5rem !important;
+        margin-bottom: 2rem !important;
+    }
+
+    .auth-logo-icon {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .table-header {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 1rem !important;
+        padding: 1rem !important;
+    }
+
+    .table-header .search-box {
+        max-width: none !important;
+        width: 100% !important;
     }
 
     .table-wrapper {
@@ -58,8 +161,94 @@
         border-right: none;
     }
 
-    .form-grid,
-    .form-grid.cols-3 {
-        grid-template-columns: 1fr;
+    .hide-text-mobile {
+        display: none;
+    }
+
+    .table-pagination {
+        flex-direction: column !important;
+        gap: 1rem !important;
+        align-items: center !important;
+    }
+
+    /* Navbar Mobile Reductions */
+    .top-navbar {
+        height: 65px !important;
+        padding: 0 0.75rem !important;
+    }
+
+    .user-profile {
+        gap: 0.5rem !important;
+        padding: 0 !important;
+    }
+
+    .user-info {
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 0.35rem !important;
+        white-space: nowrap !important;
+    }
+
+    .user-role {
+        display: inline !important;
+        font-size: 0.7rem !important;
+        font-weight: 400 !important;
+        opacity: 0.7;
+    }
+
+    .user-role::before {
+        content: "|";
+        margin-right: 0.35rem;
+        opacity: 0.5;
+    }
+
+    .user-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 0.85rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .sidebar {
+        width: 280px !important;
+    }
+
+    /* Hide back arrows on forms on mobile per request */
+    .hide-on-mobile {
+        display: none !important;
+    }
+}
+
+/* General Utilities for specific hiding */
+.md-hidden {
+    display: none !important;
+}
+
+@media (max-width: 1024px) {
+    .md-hidden {
+        display: flex !important;
+    }
+}
+
+/* Profile Icon Alignment Fix */
+.user-profile {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.user-avatar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+/* Map Visibility on Mobile - Force meaningful height */
+@media (max-width: 767px) {
+    .map-container-wrapper {
+        min-height: 300px !important;
+        height: 300px !important;
+        position: relative !important;
+        width: 100% !important;
     }
 }

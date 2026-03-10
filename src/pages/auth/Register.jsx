@@ -23,95 +23,88 @@ function Register() {
 
     return (
         <div className="auth-container">
-            <div className="auth-sidebar">
-                <div className="auth-sidebar-content">
-                    <div className="auth-logo">
-                        <div className="auth-logo-icon">
-                            <Cross size={28} color="white" />
-                        </div>
-                        RD Pharma
-                    </div>
-                    <div>
-                        <h1 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '1rem', lineHeight: 1.2 }}>
-                            Start Managing <br /> Better Today.
-                        </h1>
-                        <p style={{ fontSize: '1.125rem', opacity: 0.8, maxWidth: '400px' }}>
-                            Providing cutting-edge pharmacy management tools, analytics, and real-time delivery tracking securely built for modern professionals.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div className="auth-form-wrapper">
+            <div className="auth-form-wrapper" style={{ alignItems: 'flex-start', paddingTop: '3rem' }}>
                 <div className="auth-card">
-                    <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                        <h2 style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '0.5rem' }}>Sign Up</h2>
-                        <p style={{ color: 'var(--text-muted)' }}>Create your new professional account</p>
+                    <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'center', gap: '4px', marginBottom: '1rem' }}>
+                            <div style={{ width: '12px', height: '24px', backgroundColor: '#333', borderRadius: '4px', transform: 'skewX(-20deg)' }}></div>
+                            <div style={{ width: '12px', height: '24px', backgroundColor: '#333', borderRadius: '4px', transform: 'skewX(-20deg)' }}></div>
+                            <div style={{ width: '10px', height: '10px', backgroundColor: '#999', borderRadius: '50%', alignSelf: 'flex-end', marginLeft: '2px' }}></div>
+                        </div>
+                        <h2 className="auth-title">Join Us!</h2>
+                        <h3 className="auth-subtitle">Create a new account.</h3>
                     </div>
 
                     <form onSubmit={handleRegister}>
-                        <div className="form-grid">
-                            <div className="form-group" style={{ marginBottom: '1rem' }}>
-                                <label>Name</label>
-                                <input
-                                    type="text"
-                                    className="form-control"
-                                    placeholder="Full Name"
-                                    value={formData.name}
-                                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                    required
-                                />
-                            </div>
-
-                            <div className="form-group" style={{ marginBottom: '1rem' }}>
-                                <label>Email</label>
-                                <input
-                                    type="email"
-                                    className="form-control"
-                                    placeholder="Email Address"
-                                    value={formData.email}
-                                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                    required
-                                />
-                            </div>
+                        <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+                            <label style={{ fontWeight: '600', marginBottom: '0.5rem', display: 'block', color: '#555', fontSize: '0.95rem' }}>Name</label>
+                            <input
+                                type="text"
+                                className="form-control"
+                                placeholder="Full Name"
+                                value={formData.name}
+                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                required
+                                style={{ border: '1px solid #ddd' }}
+                            />
                         </div>
 
-                        <div className="form-grid">
-                            <div className="form-group" style={{ marginBottom: '1rem' }}>
-                                <label>Password</label>
+                        <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+                            <label style={{ fontWeight: '600', marginBottom: '0.5rem', display: 'block', color: '#555', fontSize: '0.95rem' }}>Email</label>
+                            <input
+                                type="email"
+                                className="form-control"
+                                placeholder="Email Address"
+                                value={formData.email}
+                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                required
+                                style={{ border: '1px solid #ddd' }}
+                            />
+                        </div>
+
+                        <div className="grid-2-mobile" style={{ marginBottom: '1.5rem' }}>
+                            <div className="form-group">
+                                <label style={{ fontWeight: '600', marginBottom: '0.5rem', display: 'block', color: '#555', fontSize: '0.95rem' }}>Password</label>
                                 <input
                                     type="password"
                                     className="form-control"
-                                    placeholder="Password"
+                                    placeholder="•••••"
                                     value={formData.password}
                                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                                     required
+                                    style={{ border: '1px solid #ddd' }}
                                 />
                             </div>
 
-                            <div className="form-group" style={{ marginBottom: '1rem' }}>
-                                <label>Confirm Password</label>
+                            <div className="form-group">
+                                <label style={{ fontWeight: '600', marginBottom: '0.5rem', display: 'block', color: '#555', fontSize: '0.95rem' }}>Confirm</label>
                                 <input
                                     type="password"
                                     className="form-control"
-                                    placeholder="Confirm Password"
+                                    placeholder="•••••"
                                     value={formData.confirmPassword}
                                     onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                                     required
+                                    style={{ border: '1px solid #ddd' }}
                                 />
                             </div>
                         </div>
 
-                        <button type="submit" className="btn-primary w-full" style={{ marginTop: '1rem' }}>
+                        <button type="submit" className="btn-primary" style={{ backgroundColor: '#000', color: '#fff', fontWeight: '600', marginBottom: '1.5rem' }}>
                             Register
                         </button>
-                    </form>
 
-                    <div style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-                        Already have an account? <Link to="/" style={{ color: 'var(--primary-dark)', textDecoration: 'none', fontWeight: '500' }}>Sign In</Link>
-                    </div>
+                        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                            <span style={{ fontSize: '0.9rem', color: '#555' }}>
+                                Already have an account? <Link to="/" style={{ color: '#000', textDecoration: 'underline', fontWeight: '600' }}>Sign In</Link>
+                            </span>
+                        </div>
+                    </form>
                 </div>
             </div>
+            <footer className="auth-footer" style={{ borderTop: 'none', backgroundColor: '#fff' }}>
+                Design & develop by Shreepati Systems
+            </footer>
         </div>
     );
 }
